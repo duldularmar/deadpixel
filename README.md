@@ -1,63 +1,30 @@
-<h1 align="center">deadpixel</h1>
-<p align="center">Turn photos, videos and live webcam feeds into ASCII art in your terminal.</p>
-<p align="center">
-  <img src="assets/preview.gif" width="680" alt="A green ASCII skull moves its eyes and jaw in a dark terminal">
-</p>
+# deadpixel
 
-## Play the demo
+Play a video in your terminal using ten characters, from a space for the darkest pixels to `@` for the brightest.
 
-**Windows** · Install [Python](https://www.python.org/downloads/), [download the ZIP](https://github.com/duldularmar/deadpixel/archive/refs/heads/main.zip) and extract it. Double-click `demo.bat`. The first launch installs OpenCV in a local virtual environment. Choose **2**, then press **Enter** at the file prompt to play the skull animation. Press **C** to cycle colors.
+![Skull rendered in green ASCII](assets/preview.gif)
 
-You can also drag a photo or video onto `demo.bat`.
+## Run it
 
-**From a terminal** · Run these commands with Python 3.13 and Git installed. On macOS or Linux, use `python3` if needed.
+On Windows, [download the ZIP](https://github.com/duldularmar/deadpixel/archive/refs/heads/main.zip), extract it and double-click `demo.bat` with Python installed. Pick **2** and press **Enter** at the file prompt for the skull demo. You can also drop a photo or video onto the launcher.
 
-```sh
-git clone https://github.com/duldularmar/deadpixel.git
-cd deadpixel
-python -m venv .venv
-```
-
-Activate the environment with `.venv\Scripts\Activate.ps1` in PowerShell or `source .venv/bin/activate` in bash or zsh.
+From a terminal, run these commands inside the project folder with a Python virtual environment active.
 
 ```sh
 python -m pip install -r requirements.txt
-python deadpixel.py
+python deadpixel.py assets/skull.mp4 --green
 ```
 
-## Playback controls
+## Controls
 
-| Key | Action |
-| --- | --- |
-| `Space` | Pause or resume |
-| `C` | Cycle through Matrix, Classic, Amber, Violet and RGB |
-| `+` / `-` | Adjust video speed from 0.25× to 4× |
-| `Q` | Stop playback |
+`Space` pauses playback, `C` cycles colors and `Q` quits. Use `+` and `-` to change video speed. Videos play without audio.
 
-Videos play without sound. The status line shows the source frame rate. RGB uses the original pixel colors and works best in a true-color terminal.
-
-## Command line
-
-Pass a file path or `cam` to skip the menu.
+Run `python deadpixel.py` for the menu or pass a file path or `cam` directly.
 
 ```sh
-python deadpixel.py assets/skull.mp4 --green
 python deadpixel.py assets/skull.png -w 72 --color violet
 python deadpixel.py assets/skull.png -w 100 > art.txt
 python deadpixel.py cam --color rgb
 ```
 
-Use `-w` to set the width in characters and `--invert` for a light background. If playback lags, try `-w 60` and a single color. The menu also lets you export an image as plain text with **4** or change settings for the current session with **5**.
-
-## How it works
-
-The renderer lives in [`to_ascii()`](deadpixel.py). OpenCV converts each frame to grayscale and resizes it to a grid. Since terminal characters are roughly twice as tall as they are wide, the renderer halves the row count to keep the picture in proportion.
-
-Each pixel has a brightness from 0 to 255. This maps it to one of ten characters, from a blank space to `@`.
-
-```python
-shades = ' .:-=+*#%@'
-character = shades[int(pixel) * len(shades) // 256]
-```
-
-Video repeats the same steps for each frame and moves the cursor back to the top before printing again.
+`-w` sets the width in characters. Try `-w 60` if the output lags or `--invert` for a light background. Color options are `classic`, `matrix`, `amber`, `violet` and `rgb`.

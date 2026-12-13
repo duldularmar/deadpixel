@@ -158,11 +158,11 @@ def menu(width, invert, color):
             if choice == '0':
                 return
             if choice == '5':
-                print('  ' + '   '.join(f'{i+1} {name}' for i, name in enumerate(PRESETS)))
+                print('  ' + '   '.join(f'{i} {name}' for i, name in enumerate(PRESETS, 1)))
                 preset = input('  Color number [Enter to keep] > ').strip()
                 if preset:
-                    if preset not in ('1', '2', '3', '4', '5'):
-                        raise ValueError('Choose a color from 1 to 5.')
+                    if not preset.isdecimal() or not 1 <= int(preset) <= len(PRESETS):
+                        raise ValueError(f'Choose a color from 1 to {len(PRESETS)}.')
                     color = PRESETS[int(preset) - 1]
                 value = input('  Width [Enter to keep] > ').strip()
                 if value:
